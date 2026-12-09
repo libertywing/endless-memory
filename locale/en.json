@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Context manager",
+    "description": "Session-scoped long-horizon memory: Markdown notes, background maintenance, and reversible history pruning with recoverable archives."
+  }
+}

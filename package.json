@@ -1,0 +1,56 @@
+{
+  "name": "endless-memory",
+  "version": "0.2.0",
+  "description": "Session-scoped long-horizon memory for DeepSeek Harness: editable Markdown notes, background curation and advice, and reversible context pruning with recoverable archives.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "context",
+    "context-management",
+    "long-horizon",
+    "notes",
+    "pruning",
+    "pruning-archive"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib/*.js",
+    "prompts/*.md",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.5 <0.3",
+    "node": ">=24.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/libertywing/endless-memory.git"
+  },
+  "homepage": "https://github.com/libertywing/endless-memory#readme",
+  "bugs": {
+    "url": "https://github.com/libertywing/endless-memory/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

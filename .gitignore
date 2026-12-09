@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+.sciagent/
+runs/
+tmp/
+!lib/
+!lib/*.js

@@ -1,0 +1,6 @@
+# Endless Memory bundle layer: insert one Host plugin row.
+# Session notes, background maintenance, and reversible pruning all live in this row.
+- insert:
+    - id: endless-memory
+      name: 'endless-memory'
+      config: {}
