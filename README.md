@@ -1,4 +1,4 @@
-# Endless Memory
+# Context Manager
 
 Session-scoped long-horizon memory and reversible context pruning for
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
