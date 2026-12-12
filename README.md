@@ -12,7 +12,7 @@ state lives on disk.
 | | |
 |---|---|
 | npm package | `endless-memory` |
-| version | 0.2.0 |
+| version | 0.2.1 |
 | license | MIT |
 | DSH engine | `>=0.2.1-rc.5 <0.3` (prereleases included) |
 | Node.js | `>=24.9.0` |
@@ -43,6 +43,17 @@ and **commit** (the synchronous appends). A plan is committed only at
 user message appended between a call and its result makes the Messages API reject
 the session with `tool calls need immediate results`. HTTP requests only prepare a
 pruning pass; they never publish one.
+
+## Reported effect
+
+A December 2026 technical report evaluated the context-manager design against the same
+**DeepSeek-V4.1-Flash** baseline with native DSH compaction. Across BrokenArxiv0926, ArxivMath 0926,
+and TCSExam construction it reports a **14.2% mean relative gain**, including ArxivMath accuracy
+45.28% → 54.0% and TCSExam mean reward 0.8013 → 0.8991, at an estimated **+6.0% cost per task**.
+
+The evaluation used the internal 0.1-line bundle; this public 0.2.x package is not guaranteed to
+reproduce those numbers. The full excerpt, caveats, and the evaluation setup are in
+[the report](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
 
 ## Requirements
 
@@ -99,7 +110,7 @@ dsh --profile web --dump-config | Select-String endless-memory
 
 ```sh
 npm pack                       # in a checkout of this repository
-dsh plugin --profile endless-test add ./endless-memory-0.2.0.tgz
+dsh plugin --profile endless-test add ./endless-memory-0.2.1.tgz
 ```
 
 Then add `"endless-memory"` to that profile's `dsh.profile.bundles` (or enable it
@@ -317,8 +328,7 @@ node scripts/check-surface.mjs <session.v4.jsonl.zstd>
 - **Remove data.** Uninstalling leaves notes, archives, and state in place. Delete
   `.sciagent/memory/`, `.sciagent/context-manager/`, and
   `$DSH_HOME/context-manager/` to reclaim the space and erase the content.
-- **Rollback a release.** There is no earlier published version to fall back to
-  yet. Once later versions exist, install the previous one explicitly, for example
+- **Rollback a release.** Install the previous version explicitly, for example
   `dsh plugin --profile web add endless-memory@0.2.0`, then restart. State and note
   formats are compatible across the 0.1 → 0.2 line (the on-disk paths and config
   keys did not change). Published versions are never unpublished; regressions are
